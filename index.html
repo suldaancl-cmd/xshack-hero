@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XSHACK — Elevated</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- SVG filters for channel isolation -->
+  <svg style="position:absolute;width:0;height:0;">
+    <defs>
+      <filter id="red-only">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="green-only">
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="blue-only">
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="page-wrapper">
+    <!-- PRELOADER -->
+    <div class="preloader">
+      <div class="preloader-inner">
+        <div class="preloader-counter"><span class="counter-num">0</span></div>
+        <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="rgb-hover">
+        <img src="/hero.jpg" alt="" class="layer center" />
+        <img src="/hero.jpg" alt="" class="layer r" />
+        <img src="/hero.jpg" alt="" class="layer g" />
+        <img src="/hero.jpg" alt="" class="layer b" />
+        <div class="grayscaler">
+          <img src="/hero.jpg" alt="" />
+        </div>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title">AN ELEVATED CANNABIS EXPERIENCE</h1>
+        <p class="hero-par">Where craftsmanship meets consciousness. A curated journey for the discerning palate.</p>
+      </div>
+      <div class="scroll-hint">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- CONTENT SECTIONS -->
+    <section class="section section-2">
+      <div class="section-inner">
+        <h2>Craft.<br/>Quality.<br/>Intention.</h2>
+        <p>Every product is a testament to obsessive attention to detail — from seed to shelf.</p>
+      </div>
+    </section>
+
+    <section class="section section-3">
+      <div class="section-inner">
+        <h2>The Experience</h2>
+        <p>Not just consumption. A ritual. A moment carved out of the noise.</p>
+      </div>
+    </section>
+
+    <section class="section section-4">
+      <div class="section-inner">
+        <h2>Join the Movement</h2>
+        <p>xshack — where culture elevates.</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

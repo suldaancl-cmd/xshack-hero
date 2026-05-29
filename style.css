@@ -1,0 +1,212 @@
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: auto; /* Lenis handles smooth scroll */ }
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== PRELOADER ===== */
+.preloader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+}
+.preloader-inner { text-align: center; }
+.preloader-counter {
+  font-size: clamp(48px, 10vw, 120px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+.preloader-bar {
+  width: 200px; height: 2px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+.preloader-bar-fill {
+  width: 0%; height: 100%;
+  background: #fff;
+  border-radius: 2px;
+}
+
+/* ===== PAGE WRAPPER ===== */
+.page-wrapper {
+  opacity: 0;
+  position: relative;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== RGB LAYERS ===== */
+.rgb-hover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  will-change: transform, opacity;
+}
+.layer.center { z-index: 1; }
+.layer.r {
+  z-index: 2;
+  mix-blend-mode: screen;
+  filter: url(#red-only);
+  opacity: 0;
+}
+.layer.g {
+  z-index: 3;
+  mix-blend-mode: screen;
+  filter: url(#green-only);
+  opacity: 0;
+}
+.layer.b {
+  z-index: 4;
+  mix-blend-mode: screen;
+  filter: url(#blue-only);
+  opacity: 0;
+}
+
+/* ===== GRAYSCALE OVERLAY (scrubbed out on scroll) ===== */
+.grayscaler {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 1;
+}
+.grayscaler img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1) brightness(0.7);
+}
+
+/* ===== HERO CONTENT ===== */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+.hero-title {
+  font-size: clamp(36px, 8vw, 150px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: #fff;
+  text-shadow: 0 0 80px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+.hero-title .word {
+  display: inline-block;
+  overflow: hidden;
+}
+.hero-par {
+  margin-top: 24px;
+  font-size: clamp(14px, 2vw, 20px);
+  color: rgba(255,255,255,0.7);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+/* ===== SCROLL HINT ===== */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.5;
+}
+.scroll-hint span {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, #fff 0%, transparent 100%);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ===== CONTENT SECTIONS ===== */
+.section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: #000;
+}
+.section-inner {
+  text-align: center;
+  max-width: 700px;
+}
+.section-inner h2 {
+  font-size: clamp(32px, 6vw, 80px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+.section-inner p {
+  font-size: clamp(16px, 2vw, 22px);
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+
+.section-2 { background: #050505; }
+.section-3 { background: #0a0a0a; }
+.section-4 { background: #030303; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 32px;
+    letter-spacing: -0.01em;
+  }
+  .hero-par {
+    font-size: 14px;
+  }
+  .scroll-hint {
+    bottom: 20px;
+  }
+}
